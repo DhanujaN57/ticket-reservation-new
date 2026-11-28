@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TicketHub - Ticket Reservation</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>🎟️ TicketHub</h1>
+        <p>Your Event Ticket Reservation System</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Authentication Section -->
+        <section id="authSection" class="panel">
+            <h2>Welcome to TicketHub</h2>
+
+            <div class="auth-tabs">
+                <button id="showLoginBtn" type="button">Login</button>
+                <button id="showRegisterBtn" type="button">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm">
+                <h3>Login to Your Account</h3>
+
+                <label for="loginUsername">Username</label>
+                <input type="text" id="loginUsername" required>
+
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" hidden>
+                <h3>Create an Account</h3>
+
+                <label for="registerUsername">Username</label>
+                <input type="text" id="registerUsername" required>
+
+                <label for="registerFullName">Full Name</label>
+                <input type="text" id="registerFullName" required>
+
+                <label for="registerPassword">Password</label>
+                <input type="password" id="registerPassword" required>
+
+                <button type="submit">Register</button>
+            </form>
+
+            <p id="authMessage" class="message"></p>
+        </section>
+
+        <!-- Main Application Section -->
+        <section id="appSection" hidden>
+
+            <div class="welcome-bar">
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Welcome, <span id="currentUser"></span></p>
+                    <small id="currentRole"></small>
+                </div>
+                <button id="logoutBtn" type="button">Logout</button>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="navigation">
+                <button class="nav-btn" data-section="eventsSection">Events</button>
+                <button class="nav-btn" data-section="reservationsSection">My Reservations</button>
+                <button class="nav-btn" data-section="adminSection">Admin</button>
+            </nav>
+
+            <!-- Events -->
+            <section id="eventsSection" class="panel">
+                <h2>Available Events</h2>
+
+                <div class="search-bar">
+                    <input type="text" id="eventSearch"
+                           placeholder="Search events...">
+                    <button id="searchEventsBtn" type="button">Search</button>
+                </div>
+
+                <div id="eventFormContainer" hidden>
+                    <h3>Create New Event</h3>
+
+                    <form id="eventForm">
+                        <label for="eventTitle">Event Title</label>
+                        <input type="text" id="eventTitle" required>
+
+                        <label for="eventDescription">Description</label>
+                        <textarea id="eventDescription"></textarea>
+
+                        <label for="eventDate">Event Date</label>
+                        <input type="datetime-local" id="eventDate" required>
+
+                        <label for="eventLocation">Location</label>
+                        <input type="text" id="eventLocation" required>
+
+                        <label for="eventPrice">Ticket Price</label>
+                        <input type="number" id="eventPrice" min="0" step="0.01" required>
+
+                        <label for="eventTotalSeats">Total Seats</label>
+                        <input type="number" id="eventTotalSeats" min="1" required>
+
+                        <button type="submit">Save Event</button>
+                    </form>
+                </div>
+
+                <div id="eventsList" class="grid"></div>
+                <p id="eventsMessage" class="message"></p>
+            </section>
+
+            <!-- Reservations -->
+            <section id="reservationsSection" class="panel" hidden>
+                <h2>My Reservations</h2>
+                <div id="reservationsList"></div>
+                <p id="reservationsMessage" class="message"></p>
+            </section>
+
+            <!-- Admin -->
+            <section id="adminSection" class="panel" hidden>
+                <h2>Admin Dashboard</h2>
+
+                <div id="adminStats">
+                    <h3>Statistics</h3>
+                    <div id="statsContent"></div>
+                </div>
+
+                <div id="adminUsers">
+                    <h3>User Management</h3>
+                    <div id="usersList"></div>
+                </div>
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>TicketHub - Full Stack Ticket Reservation System</p>
+    </footer>
+
+    <script src="/assets/app.js"></script>
+</body>
+</html>
